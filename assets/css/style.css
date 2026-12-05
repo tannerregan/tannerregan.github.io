@@ -366,6 +366,19 @@ main ul:not(.pub-list):not(.event-list):not(.author__urls) li {
   color: var(--gw-blue);
 }
 
+/* Short third-person bio (home page, above Featured Research) */
+
+.short-bio {
+  margin: -0.75rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--muted-color);
+}
+
+.short-bio strong {
+  color: var(--gw-navy);
+}
+
 /* Research interest tags */
 
 .research-interests {
