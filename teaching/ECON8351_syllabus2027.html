@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="George Washington University" />
+  <title>ECON 8351 Syllabus — Spring 2027</title>
+  <style>
+    /* ECON 8351 syllabus (same style as ECON 2151). Palette and typography follow the GW brand colors
+    ** used on tannerregan.com (assets/css/style.css). */
+    :root{
+      /* Declared so the browser does not apply its own "auto dark mode"
+      ** transformation, which repaints backgrounds but not author text
+      ** colors -- that is what made the schedule table unreadable. */
+      color-scheme:light;
+      --gw-navy:#00223e;
+      --gw-blue:#033c5a;
+      --gw-buff:#d6bf91;
+      --gw-buff-light:#f6f1e8;
+      --ink:#3b3b3b;
+      --muted:#6e6259;
+      --bg:#ffffff;
+      --rule:#e6ded0;
+      --heading:var(--gw-navy);
+      --link:var(--gw-blue);
+      --link-hover:var(--gw-navy);
+      --alert:#a4243b;
+      --band:var(--gw-buff-light);
+      --font:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;
+    }
+    /* Dark palette: the same GW colors re-balanced for a dark ground — buff
+    ** becomes the accent rule, navy/blue lighten into readable heading and
+    ** link tones. Applied when the reader's OS asks for dark and they have not
+    ** overridden it, or when they explicitly pick dark with the toggle. */
+    @media (prefers-color-scheme:dark){
+      :root:not([data-theme="light"]){
+        color-scheme:dark;
+        --gw-navy:#9dc3e0; --gw-blue:#b7d6ec; --gw-buff:#c2a97c;
+        --ink:#e6e1d9; --muted:#a89c8d; --bg:#16181a;
+        --rule:#3a352c; --band:#20242a; --alert:#ef8b95;
+      }
+    }
+    :root[data-theme="dark"]{
+      color-scheme:dark;
+      --gw-navy:#9dc3e0; --gw-blue:#b7d6ec; --gw-buff:#c2a97c;
+      --ink:#e6e1d9; --muted:#a89c8d; --bg:#16181a;
+      --rule:#3a352c; --band:#20242a; --alert:#ef8b95;
+    }
+    *{ box-sizing:border-box; }
+    html{ -webkit-text-size-adjust:100%; }
+    body{
+      font-family:var(--font); color:var(--ink); background:var(--bg);
+      line-height:1.6; font-size:17px;
+      margin-inline:auto; max-width:46rem;
+      padding:2.5rem 1.25rem 5rem;
+    }
+
+    /* title block */
+    header#title-block-header{
+      border-bottom:3px solid var(--gw-buff);
+      padding-bottom:1rem; margin-bottom:2rem;
+    }
+    h1.title{ font-size:1.9rem; font-weight:700; line-height:1.25;
+              margin:0 0 .4rem; color:var(--gw-navy); }
+    p.author,p.date{ margin:.15rem 0; color:var(--muted); font-size:1rem; }
+
+    /* headings */
+    h1{ font-size:1.45rem; font-weight:700; color:var(--gw-navy);
+        margin:2.75rem 0 .75rem; padding-bottom:.4rem;
+        border-bottom:1px solid var(--gw-buff); }
+    h2{ font-size:1.15rem; font-weight:700; color:var(--gw-blue);
+        margin:1.9rem 0 .5rem; }
+    h3{ font-size:.95rem; font-weight:700; color:var(--muted);
+        margin:1.4rem 0 .4rem; text-transform:uppercase; letter-spacing:.04em; }
+
+    /* text */
+    p{ margin:1em 0; }
+    a{ color:var(--link); text-decoration:none; overflow-wrap:anywhere; }
+    a:hover{ color:var(--link-hover); text-decoration:underline;
+             text-decoration-color:var(--gw-buff); text-decoration-thickness:1px;
+             text-underline-offset:2px; }
+    ul,ol{ padding-left:1.4rem; }
+    li{ margin:.2rem 0; }
+    li>p{ margin:.25rem 0; }
+    li>ol,li>ul{ margin-top:0; }
+    u{ text-decoration:none; font-weight:700; color:var(--gw-blue); }
+    .alert{ color:var(--alert); font-weight:700; }
+
+    /* table of contents */
+    nav#TOC{
+      background:var(--band); border:1px solid var(--gw-buff); border-radius:8px;
+      padding:1rem 1.25rem; margin-bottom:2.5rem; font-size:.94rem;
+    }
+    nav#TOC>ul{ margin:0; padding-left:1.1rem; }
+    nav#TOC li{ margin:.25rem 0; }
+    nav#TOC a{ font-weight:600; }
+
+    /* schedule table */
+    .table-wrap{ overflow-x:auto; margin:1.25rem 0; }
+    table{ border-collapse:collapse; width:100%; font-size:.94rem;
+           font-variant-numeric:lining-nums tabular-nums;
+           color:var(--ink); background:var(--bg); }
+    th,td{ text-align:left; padding:.45rem .7rem; vertical-align:top;
+           color:var(--ink); }
+    thead th{ color:var(--gw-navy); font-size:.8rem;
+              text-transform:uppercase; letter-spacing:.05em;
+              border-top:2px solid var(--gw-navy); border-bottom:1px solid var(--gw-navy); }
+    tbody tr:last-child td{ border-bottom:2px solid var(--gw-navy); }
+    tr.week-start td{ border-top:1px solid var(--rule); }
+    td:first-child{ white-space:nowrap; color:var(--muted); }
+    tr.week-start td:first-child{ color:var(--gw-blue); font-weight:700; }
+
+    /* grading scale */
+    .grade-scale{ display:grid; grid-template-columns:3rem auto;
+                  max-width:16rem; margin:1rem 0 1.5rem;
+                  font-variant-numeric:lining-nums tabular-nums; }
+    .grade-scale span{ padding:.3rem 0; border-bottom:1px solid var(--rule); }
+    .grade-scale b{ padding:.3rem 0; border-bottom:1px solid var(--rule);
+                    color:var(--gw-navy); }
+
+    /* reading list */
+    ul.refs{ list-style:none; padding-left:0; font-size:.94rem; }
+    ul.refs li{ margin:.55rem 0; padding-left:1.4rem; text-indent:-1.4rem; scroll-margin-top:1rem; }
+    ul.refs li:target{ background:var(--band); }
+
+    /* signature block */
+    .sigline{ display:flex; align-items:baseline; gap:.75rem;
+              margin:2.5rem 0; font-size:1.15rem; }
+    .sigline .rule{ flex:1; border-bottom:1px solid var(--ink); height:1.1em; }
+
+    /* theme toggle */
+    .theme-toggle[hidden]{ display:none; }  /* author display:inline-flex would otherwise beat the UA hidden rule */
+    .theme-toggle{
+      position:fixed; top:.75rem; right:.75rem; z-index:10;
+      display:inline-flex; align-items:center; gap:.4rem;
+      font:inherit; font-size:.78rem; font-weight:700; letter-spacing:.02em;
+      color:var(--gw-blue); background:var(--band);
+      border:1px solid var(--gw-buff); border-radius:999px;
+      padding:.3rem .7rem; cursor:pointer;
+    }
+    .theme-toggle:hover{ color:var(--gw-navy); border-color:var(--gw-navy); }
+    .theme-toggle:focus-visible{ outline:2px solid var(--gw-navy); outline-offset:2px; }
+    .theme-toggle .icon{ font-size:.95rem; line-height:1; }
+
+    @media (max-width:600px){
+      body{ font-size:16px; padding:3rem .9rem 3rem; }
+      h1.title{ font-size:1.55rem; }
+    }
+    @media print{
+      body{ font-size:11pt; max-width:none; padding:0; color:#000; background:#fff; }
+      nav#TOC{ break-after:page; background:transparent; }
+      a{ color:#000; }
+      table,th,td{ color:#000; background:#fff; }
+      h1,h2,h3{ break-after:avoid; }
+      p,li{ orphans:3; widows:3; }
+      .theme-toggle{ display:none; }
+    }
+  </style>
+  <script>
+    // Apply the saved theme before first paint so the page does not flash the
+    // wrong palette. "auto" stores nothing and follows the OS setting.
+    try {
+      var saved = localStorage.getItem("econ8351-theme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch (e) { /* private browsing: fall back to the OS setting */ }
+  </script>
+</head>
+<body>
+<button type="button" class="theme-toggle" id="theme-toggle" hidden>
+  <span class="icon" aria-hidden="true"></span><span class="label"></span>
+</button>
+<header id="title-block-header">
+<h1 class="title">ECON 8351 Syllabus — GWU</h1>
+<p class="author">Development Economics I</p>
+<p class="date">Spring 2027</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul></ul>
+</nav>
+
+<h1 id="course-details">Course details</h1>
+<p><u>Instructor:</u> Prof. Tanner Regan<br />
+<u>E-mail:</u> <a href="mailto:tanner_regan@gwu.edu">tanner_regan@gwu.edu</a><br />
+<u>Website:</u> <a href="https://tannerregan.github.io/">tannerregan.github.io</a><br />
+<u>Classes:</u> Wednesdays 9:35-11:25am in Tompkins Hall Room 310<br />
+<u>Office hours:</u> Book 15-min slots here: <a href="https://calendly.com/tanner-regan-gwu/office-hours">calendly.com/tanner-regan-gwu/office-hours</a></p>
+
+<h1 id="course-description">Course description</h1>
+<p>An introduction to major themes in the study of economic development. Students will gain a familiarity with common topics and methods in modern development economics. Econ 8351 is essential for any PhD student working on development-related issues, whether with me or with another supervisor.</p>
+
+<h2 id="prerequisites">Prerequisites</h2>
+<p>I assume that students are familiar with the material taught in core Economics PhD courses (micro, macro, and econometrics). The class is not recommended for students without this background.</p>
+
+<h2 id="expectations">Expectations</h2>
+<ul>
+<li>Classes (1h50m per week)
+<ul>
+<li>Attendance is mandatory and it is key for success in this course.</li>
+<li>Attend class having read the required readings and with your notes and questions.</li>
+</ul></li>
+<li>Independent study (4h+ per week)
+<ul>
+<li>Reading and taking notes on papers, preparing presentations, and writing assignments.</li>
+</ul></li>
+</ul>
+
+<h2 id="learning-outcomes">Learning outcomes</h2>
+<ul>
+<li>Develop an understanding of the field of development economics and about research currently being done by GWU faculty.</li>
+<li>Develop skills for conducting original research in development economics. </li>
+<li>Anticipate good research questions and how they fit into the literature.</li>
+<li>Gain familiarity with current development policy through academic-practitioner events with GWU partners such as the World Bank.</li>
+</ul>
+
+<h1 id="assessment">Assessment</h1>
+<p>Your grade will be based on the following items. Details of the assignments and presentations will be shared separately. Details on the participation grade can be found below. There is no final exam.</p>
+<ul>
+<li>[15%] Work-in-Progress presentation of your proposal (Feb 24 &amp; March 3)</li>
+<li>[15%] Referee Report (due: March 8th)</li>
+<li>[20%] Presentation of a paper (April 14 &amp; 21)</li>
+<li>[30%] Research Project Proposal (due: April 30th)</li>
+<li>[20%] Participation (throughout)</li>
+</ul>
+
+<h2 id="participation">Participation</h2>
+<p>The main component of the participation grade will be based on your in-class participation and pre-class summary of the weekly readings. Each week you will submit your summary, comments, and questions on the readings for the upcoming class. Verbal participation in all classes and especially in the discussion of fellow students’ presentations is expected.</p>
+<p>Attendance at the Trade &amp; Development seminar is required. I will keep track of attendance so you don’t need to send me an email. You should read the paper in advance (if available), and sign up to meet the speaker (if possible).</p>
+<p>Additionally, you will have the opportunity, and are expected, to attend the development workshops and conferences that I co-organise in the DC area (see <a href="https://tannerregan.github.io/events.html">here</a>).</p>
+
+<h1 id="schedule">Schedule of classes and readings</h1>
+<p>Required reading for each class is listed below. These should be read before class. In addition, each set of lecture slides will end with a list of references for further reading. These should be explored in more detail by students interested in the topic.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Topic and readings</th>
+<th>Due</th>
+</tr>
+</thead>
+<tbody>
+<tr class="week-start">
+<td>Jan 13</td>
+<td><strong>Introduction to Development Economics</strong><br /><a href="#ref-Dupas_etal_hndbk2026">Dupas et al. (2026)</a>, <a href="#ref-Jones_hnbk2016">Jones (2016)</a></td>
+<td>&mdash;</td>
+</tr>
+<tr class="week-start">
+<td>Jan 20</td>
+<td><strong>RCTs, fieldwork, and other methods</strong><br /><a href="#ref-Manara_Regan_REStat2025">Manara &amp; Regan (2025)</a>, <a href="#ref-Banerjee_Duflo_hbk2017">Banerjee &amp; Duflo (2017)</a></td>
+<td>&mdash;</td>
+</tr>
+<tr class="week-start">
+<td>Jan 27</td>
+<td><strong>AI: Methods and Impacts</strong><br /><a href="#ref-Jones_JEP2026">Jones (2026)</a>, <a href="#ref-Vivalt_unp2026">Vivalt (2026)</a></td>
+<td>&mdash;</td>
+</tr>
+<tr class="week-start">
+<td>Feb 3</td>
+<td><strong>Micro Poverty Traps</strong><br /><a href="#ref-Balboni_etal_QJE2022">Balboni et al. (2022)</a>, <a href="#ref-Karlan_etal_unp2026">Karlan et al. (2026)</a></td>
+<td>&mdash;</td>
+</tr>
+<tr class="week-start">
+<td>Feb 10</td>
+<td><strong>Transfers and Targeting</strong><br /><a href="#ref-Haushofer_etal_AER2025">Haushofer et al. (2025)</a>, <a href="#ref-Egger_etal_ECMA2022">Egger et al. (2022)</a></td>
+<td>&mdash;</td>
+</tr>
+<tr class="week-start">
+<td>Feb 17</td>
+<td><strong>State Capacity and Taxation</strong><br /><a href="#ref-Weigel_QJE2020">Weigel (2020)</a>, <a href="#ref-Basri_etal_AER2021">Basri et al. (2021)</a></td>
+<td>&mdash;</td>
+</tr>
+
+<tr class="week-start">
+<td>Feb 24 &amp; Mar 3</td>
+<td><strong>Student presentations of class project</strong></td>
+<td><span class="alert">Work-in-Progress presentations</span></td>
+</tr>
+<tr class="week-start">
+<td>Mar 10</td>
+<td><em>No class &mdash; Spring Break</em></td>
+<td><span class="alert">Referee Report, March 8</span></td>
+</tr>
+<tr class="week-start">
+<td>Mar 17</td>
+<td><strong>Misallocation and Agricultural Productivity</strong><br /><a href="#ref-Acampora_etal_AER2025">Acampora et al. (2025)</a>, <a href="#ref-Gollin_Udry_JPE2021">Gollin &amp; Udry (2021)</a></td>
+<td>&mdash;</td>
+</tr>
+<tr class="week-start">
+<td>Mar 24</td>
+<td><strong>Urban-Rural Gaps and Migration</strong><br /><a href="#ref-Bryan_Morten_JPE2019">Bryan &amp; Morten (2019)</a>, <a href="#ref-Lagakos_etal_ECMA2023">Lagakos et al. (2023)</a></td>
+<td>&mdash;</td>
+</tr>
+<tr class="week-start">
+<td>Mar 31</td>
+<td><strong>Cities in Developing Countries</strong><br /><a href="#ref-Michaels_etal_JPE2021">Michaels et al. (2021)</a>, <a href="#ref-Harari_Wong_RES2026">Harari &amp; Wong (2026)</a></td>
+<td>&mdash;</td>
+</tr>
+<tr class="week-start">
+<td>Apr 7</td>
+<td><strong>Quantitative Spatial Models</strong><br /><a href="#ref-Tsivanidis_AER2026">Tsivanidis (2026)</a>, <a href="#ref-Deffebach_etal_unp2025">Deffebach et al. (2025)</a></td>
+<td>&mdash;</td>
+</tr>
+<tr class="week-start">
+<td>Apr 14 &amp; 21</td>
+<td><strong>Student presentations: discussion of paper</strong><br />TBD</td>
+<td><span class="alert">Paper presentations</span></td>
+</tr>
+<tr class="week-start">
+<td>Apr 28</td>
+<td><em>No class &mdash; Designated Monday</em></td>
+<td><span class="alert">Research Project Proposal, April 30</span></td>
+</tr>
+</tbody>
+</table></div>
+
+<h1 id="reading-list">Reading list</h1>
+<ul class="refs">
+<li id="ref-Acampora_etal_AER2025">Acampora, M., Casaburi, L. &amp; Willis, J. (2025). <a href="https://www.aeaweb.org/articles?id=10.1257/aer.20221234">Land rental markets: Experimental evidence from Kenya</a>. <em>American Economic Review</em> 115(3), 727&ndash;71.</li>
+<li id="ref-Balboni_etal_QJE2022">Balboni, C., Bandiera, O., Burgess, R., Ghatak, M. &amp; Heil, A. (2022). <a href="https://doi.org/10.1093/qje/qjab045">Why do people stay poor?</a> <em>The Quarterly Journal of Economics</em> 137(2), 785&ndash;844.</li>
+<li id="ref-Banerjee_Duflo_hbk2017">Banerjee, A. &amp; Duflo, E. (2017). <a href="https://www.sciencedirect.com/science/article/pii/S2214658X16300137">Chapter 1 &ndash; An introduction to the &ldquo;Handbook of Field Experiments&rdquo;</a>. in A. V. Banerjee &amp; E. Duflo, eds, <em>Handbook of Field Experiments</em>, Vol. 1, North-Holland, pp. 1&ndash;24.</li>
+<li id="ref-Basri_etal_AER2021">Basri, M. C., Felix, M., Hanna, R. &amp; Olken, B. A. (2021). <a href="https://www.aeaweb.org/articles?id=10.1257/aer.20201237">Tax administration versus tax rates: Evidence from corporate taxation in Indonesia</a>. <em>American Economic Review</em> 111(12), 3827&ndash;71.</li>
+<li id="ref-Bryan_Morten_JPE2019">Bryan, G. &amp; Morten, M. (2019). <a href="https://doi.org/10.1086/701810">The aggregate productivity effects of internal migration: Evidence from Indonesia</a>. <em>Journal of Political Economy</em> 127(5), 2229&ndash;2268.</li>
+<li id="ref-Deffebach_etal_unp2025">Deffebach, P., Lagakos, D., Miyauchi, Y. &amp; Yamada, E. (2025). <a href="https://www.nber.org/papers/w34505">The spatial distribution of income in cities: New global evidence and theory</a>. NBER Working Paper 34505.</li>
+<li id="ref-Dupas_etal_hndbk2026">Dupas, P., Goldberg, P. K. &amp; Pande, R. (2026). <a href="https://doi.org/10.1016/bs.hesde.2026.09.007">The changing landscape of international development: An introduction</a>. in <em>Handbook of Development Economics</em>, Vol. 6A, Elsevier, pp. 1&ndash;28.</li>
+<li id="ref-Egger_etal_ECMA2022">Egger, D., Haushofer, J., Miguel, E., Niehaus, P. &amp; Walker, M. (2022). <a href="https://doi.org/10.3982/ECTA17945">General equilibrium effects of cash transfers: Experimental evidence from Kenya</a>. <em>Econometrica</em> 90(6), 2603&ndash;2643.</li>
+<li id="ref-Gollin_Udry_JPE2021">Gollin, D. &amp; Udry, C. (2021). <a href="https://doi.org/10.1086/711369">Heterogeneity, measurement error, and misallocation: Evidence from African agriculture</a>. <em>Journal of Political Economy</em> 129(1), 1&ndash;80.</li>
+<li id="ref-Harari_Wong_RES2026">Harari, M. &amp; Wong, M. (2026). <a href="https://doi.org/10.1093/restud/rdaf090">Slum upgrading and long-run urban development: Evidence from Indonesia</a>. <em>Review of Economic Studies</em> 93(4), 2646&ndash;2679.</li>
+<li id="ref-Haushofer_etal_AER2025">Haushofer, J., Niehaus, P., Paramo, C., Miguel, E. &amp; Walker, M. (2025). <a href="https://www.aeaweb.org/articles?id=10.1257/aer.20221650">Targeting impact versus deprivation</a>. <em>American Economic Review</em> 115(6), 1936&ndash;74.</li>
+<li id="ref-Jones_hnbk2016">Jones, C. (2016). <a href="https://www.sciencedirect.com/science/article/pii/S1574004816000033">Chapter 1 &ndash; The facts of economic growth</a>. <em>Handbook of Macroeconomics</em>, Vol. 2, Elsevier, pp. 3&ndash;69.</li>
+<li id="ref-Jones_JEP2026">Jones, C. I. (2026). <a href="https://www.aeaweb.org/articles?id=10.1257/jep.20261505">AI and our economic future</a>. <em>Journal of Economic Perspectives</em> 40(3), 3&ndash;22.</li>
+<li id="ref-Karlan_etal_unp2026">Karlan, D., Raswan, A. S. &amp; Udry, C. (2026). <a href="https://www.nber.org/papers/w35253">The Sisyphean pursuit of evidence for poverty traps</a>. NBER Working Paper 35253.</li>
+<li id="ref-Lagakos_etal_ECMA2023">Lagakos, D., Mobarak, A. M. &amp; Waugh, M. E. (2023). <a href="https://doi.org/10.3982/ecta15962">The welfare effects of encouraging rural&ndash;urban migration</a>. <em>Econometrica</em> 91(3), 803&ndash;837.</li>
+<li id="ref-Manara_Regan_REStat2025">Manara, M. &amp; Regan, T. (2025). <a href="https://doi.org/10.1162/rest_a_01247">Ask a local: Improving the public pricing of land titles in urban Tanzania</a>. <em>The Review of Economics and Statistics</em> 107(1), 188&ndash;203.</li>
+<li id="ref-Michaels_etal_JPE2021">Michaels, G., Nigmatulina, D., Rauch, F., Regan, T., Baruah, N. &amp; Dahlstrand, A. (2021). <a href="https://www.journals.uchicago.edu/doi/10.1086/714119">Planning ahead for better neighborhoods: Long-run evidence from Tanzania</a>. <em>Journal of Political Economy</em> 129(7), 2112&ndash;2156.</li>
+<li id="ref-Tsivanidis_AER2026">Tsivanidis, N. (2026). <a href="https://www.aeaweb.org/articles?id=10.1257/aer.20190874">Evaluating the impact of urban transit infrastructure: Evidence from Bogot&aacute;&rsquo;s TransMilenio</a>. <em>American Economic Review</em> 116(2), 418&ndash;63.</li>
+<li id="ref-Vivalt_unp2026">Vivalt, E. (2026). <a href="https://evavivalt.com/papers/Can-AI-Forecast-Treatment-Effects-in-Economics.pdf" target="_blank" rel="noopener">Can artificial intelligence forecast treatment effects in economics?</a> Working paper, University of Toronto.</li>
+<li id="ref-Weigel_QJE2020">Weigel, J. (2020). <a href="https://doi.org/10.1093/qje/qjaa019">The participation dividend of taxation: How citizens in Congo engage more with the state when it tries to tax them</a>. <em>Quarterly Journal of Economics</em> 135(4), 1849&ndash;1903.</li>
+</ul>
+
+<h1 id="appendix">Appendix: University policies and resources for students</h1>
+<h2 id="university-policies">University Policies</h2>
+<h3 id="academic-integrity-code">Academic Integrity Code</h3>
+<p>Academic integrity is an essential part of the educational process, and all members of the GW community take these matters very seriously. As the instructor of record for this course, my role is to provide clear expectations and uphold them in all assessments. Violations of academic integrity occur when students fail to cite research sources properly, engage in unauthorized collaboration, falsify data, and otherwise violate the Code of Academic Integrity. If you have any questions about whether or not particular academic practices or resources are permitted, you should ask me for clarification. If you are reported for an academic integrity violation, you should contact the Office of Student Rights and Responsibilities (SRR) to learn more about your rights and options in the process. Consequences can range from failure of assignment to expulsion from the university and may include a transcript notation. For more information, please refer to the SRR website <a href="https://studentconduct.gwu.edu/academic-integrity">studentconduct.gwu.edu/academic-integrity</a>, email <a href="mailto:rights@gwu.edu">rights@gwu.edu</a>, or call 202-994-6757.</p>
+<h3 id="university-policy-on-observance-of-religious-holidays">University Policy on Observance of Religious Holidays</h3>
+<p>Students must notify faculty during the first week of the semester in which they are enrolled in the course, or as early as possible, but no later than three weeks prior to the absence, of their intention to be absent from class on their day(s) of religious observance. If the holiday falls within the first three weeks of class, the student must inform faculty in the first week of the semester. For details and policy, see &ldquo;Religious Holidays&rdquo; at <a href="https://provost.gwu.edu/policies-procedures-and-guidelines">provost.gwu.edu/policies-procedures-and-guidelines</a>.</p>
+<h3 id="use-of-electronic-course-materials-and-class-recordings">Use of Electronic Course Materials and Class Recordings</h3>
+<p>Students are encouraged to use electronic course materials, including recorded class sessions, for private personal use in connection with their academic program of study. Electronic course materials and recorded class sessions should not be shared or used for non-course related purposes unless express permission has been granted by the instructor. Students who impermissibly share any electronic course materials are subject to discipline under the Student Code of Conduct. Please contact the instructor if you have questions regarding what constitutes permissible or impermissible use of electronic course materials and/or recorded class sessions. Please contact Disability Support Services at <a href="https://disabilitysupport.gwu.edu">disabilitysupport.gwu.edu</a> if you have questions or need assistance in accessing electronic course materials.</p>
+<h2 id="academic-support">Academic Support</h2>
+<h3 id="writing-center">Writing Center</h3>
+<p>GW’s Writing Center cultivates confident writers in the University community by facilitating collaborative, critical, and inclusive conversations at all stages of the writing process. Working alongside peer mentors, writers develop strategies to write independently in academic and public settings. Appointments can be booked online at <a href="https://writingcenter.gwu.edu/">writingcenter.gwu.edu</a>.</p>
+<h3 id="academic-commons">Academic Commons</h3>
+<p>Academic Commons provides tutoring and other academic support resources to students in many courses. Students can schedule virtual one-on-one appointments or attend virtual drop-in sessions. Students may schedule an appointment, review the tutoring schedule, access other academic support resources, or obtain assistance at <a href="https://academiccommons.gwu.edu">academiccommons.gwu.edu</a>.</p>
+<h2 id="support-for-students-outside-the-classroom">Support for Students Outside the Classroom</h2>
+<h3 id="disability-support-services-dss">Disability Support Services (DSS)</h3>
+<p>Any student who may need an accommodation based on the potential impact of a disability should contact Disability Support Services at <a href="https://disabilitysupport.gwu.edu">disabilitysupport.gwu.edu</a> to establish eligibility and to coordinate reasonable accommodations.</p>
+<h3 id="counseling-and-psychological-services">Counseling and Psychological Services</h3>
+<p>GW’s Colonial Health Center offers counseling and psychological services, supporting mental health and personal development by collaborating directly with students to overcome challenges and difficulties that may interfere with academic, emotional, and personal success. <a href="https://healthcenter.gwu.edu/counseling-and-psychological-services">healthcenter.gwu.edu/counseling-and-psychological-services</a>.</p>
+<h2 id="safety-and-security">Safety and Security</h2>
+<p>In an emergency: call GWPD 202-994-6111 or 911 <br />
+For situation-specific actions: review the Emergency Response Handbook at: <a href="https://safety.gwu.edu/emergency-response-handbook">safety.gwu.edu/emergency-response-handbook</a> <br />
+In an active violence situation: Get Out, Hide Out, or Take Out. See <a href="https://go.gwu.edu/shooterpret">go.gwu.edu/shooterpret</a> <br />
+Stay informed: <a href="https://safety.gwu.edu/stay-informed">safety.gwu.edu/stay-informed</a></p>
+<h2 id="diversity-equity-and-inclusion">Diversity, Equity and Inclusion</h2>
+<p>Diversity is of vital importance to the university’s intellectual mission. The university holds its members accountable for sustaining an academic, work and social environment that values open communication, respectful interactions and civility. We have a shared responsibility for the wellbeing of others. To learn more and to access university resources, click <a href="https://www.gwu.edu/diversity-equity-and-inclusion">here</a>.</p>
+<script>
+// Build the table of contents from the <h1> section headings themselves, so
+// each title is written in exactly one place.
+document.addEventListener("DOMContentLoaded", function () {
+  var list = document.querySelector("nav#TOC > ul");
+  if (!list) return;
+  var n = 0;
+  document.querySelectorAll("body h1:not(.title)").forEach(function (h) {
+    if (!h.id) h.id = "section-" + (++n);
+    var li = document.createElement("li");
+    var a = document.createElement("a");
+    a.href = "#" + h.id;
+    a.textContent = h.textContent.trim();
+    li.appendChild(a);
+    list.appendChild(li);
+  });
+  if (!list.children.length) document.getElementById("TOC").remove();
+});
+</script>
+<script>
+// Theme toggle. Cycles auto -> light -> dark; "auto" follows the OS setting.
+// The button is hidden by default so readers without JS never see a dead
+// control -- it is revealed here once it works.
+(function () {
+  var KEY = "econ8351-theme";
+  var ORDER = ["auto", "light", "dark"];
+  var FACE = {
+    auto:  { icon: "\u25D0", label: "Auto",  hint: "Theme: follows your device. Click for light." },
+    light: { icon: "\u2600", label: "Light", hint: "Theme: light. Click for dark." },
+    dark:  { icon: "\u263E", label: "Dark",  hint: "Theme: dark. Click to follow your device." }
+  };
+  var btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  var icon = btn.querySelector(".icon");
+  var label = btn.querySelector(".label");
+
+  function read() {
+    try {
+      var v = localStorage.getItem(KEY);
+      return v === "light" || v === "dark" ? v : "auto";
+    } catch (e) { return "auto"; }
+  }
+
+  function apply(mode) {
+    if (mode === "auto") {
+      document.documentElement.removeAttribute("data-theme");
+    } else {
+      document.documentElement.setAttribute("data-theme", mode);
+    }
+    try {
+      if (mode === "auto") localStorage.removeItem(KEY);
+      else localStorage.setItem(KEY, mode);
+    } catch (e) { /* private browsing: the choice just will not persist */ }
+    var face = FACE[mode];
+    icon.textContent = face.icon;
+    label.textContent = face.label;
+    btn.title = face.hint;
+    btn.setAttribute("aria-label", face.hint);
+  }
+
+  apply(read());
+  btn.hidden = false;
+  btn.addEventListener("click", function () {
+    apply(ORDER[(ORDER.indexOf(read()) + 1) % ORDER.length]);
+  });
+})();
+</script>
+</body>
+</html>
